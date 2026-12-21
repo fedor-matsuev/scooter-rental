@@ -1,0 +1,15 @@
+digraph G { rankdir=TB;
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.9, splines=spline];
+node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#2f5f8f", fillcolor="#e8f0f8", penwidth=1.3, margin="0.18,0.1"];
+edge [fontname="DejaVu Sans", fontsize=9.5, color="#5b6b7a", fontcolor="#33414e", penwidth=1.1];
+user [shape=box, style="rounded,filled", fillcolor="#2f5f8f", fontcolor="white", color="#2f5f8f", label=<<b>Пользователь</b><br/><font point-size="9">[Пользователь]</font><br/><font point-size="9.5">клиент или администратор</font>>];
+subgraph cluster_pc { label=<<b>Компьютер разработчика (весь стек на localhost)</b>>; fontsize=11; labeljust=l; style="dashed,rounded"; color="#888888";
+spa [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>Интерфейс (SPA)</b><br/><font point-size="9" color="#555555">[Vue 3 + TypeScript, Vite]</font><br/><font point-size="9.5">экраны клиента и администратора;<br/>собирается в wwwroot API — один origin</font>>];
+api [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>Веб-API</b><br/><font point-size="9" color="#555555">[ASP.NET Core 10, Kestrel]</font><br/><font point-size="9.5">https://localhost:7080 (только localhost);<br/>сессии, CSRF, лимиты, капча, OTP, аудит</font>>];
+subgraph cluster_docker { label=<<b>Docker</b>>; fontsize=10; labeljust=l; style="rounded"; color="#9aa9b8";
+vpn [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>VPN-шлюз</b><br/><font point-size="9" color="#555555">[WireGuard (linuxserver/wireguard)]</font><br/><font point-size="9.5">сеть 10.8.0.0/24, сервер 10.8.0.1;<br/>UDP 51820 опубликован только на 127.0.0.1</font>>];
+db [shape=cylinder, fillcolor="#e6f2ea", color="#2f855a", label=<<b>База данных</b><br/><font point-size="9" color="#555555">[PostgreSQL 17 (alpine)]</font><br/><font point-size="9.5">network_mode: service:vpn;<br/>listen 10.8.0.1; pg_hba: только 10.8.0.2, SCRAM</font>>];
+} }
+user -> spa [label="HTTPS"]; spa -> api [label="REST/JSON, cookie __Host-sid\n+ заголовок X-XSRF-TOKEN"];
+api -> vpn [label="туннель WireGuard\n(клиент 10.8.0.2)"]; vpn -> db [label="TCP 5432 внутри\nсетевого стека VPN"];
+}

@@ -1,0 +1,15 @@
+digraph G { rankdir=TB;
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.9, splines=spline];
+node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#2f5f8f", fillcolor="#e8f0f8", penwidth=1.3, margin="0.18,0.1"];
+edge [fontname="DejaVu Sans", fontsize=9.5, color="#5b6b7a", fontcolor="#33414e", penwidth=1.1];
+node [fontsize=10.5];
+b [shape=box, fillcolor="#fdecec", color="#c53030", label=<<b>Браузер</b><br/><font point-size="9" color="#555555">[зона недоверия]</font><br/><font point-size="9.5">любые данные отсюда — враждебные</font>>];
+l1 [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>1. Транспорт</b><br/><font point-size="9" color="#555555">[TLS]</font><br/><font point-size="9.5">Kestrel только на localhost:7080, HTTPS, HSTS,<br/>AllowedHosts, тело ≤ 64 КБ</font>>];
+l2 [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>2. Периметр приложения</b><br/><font point-size="9" color="#555555">[middleware]</font><br/><font point-size="9.5">CSP и заголовки, лимит 600/мин с IP и 60/мин на вход,<br/>CSRF-токен, строгий JSON (лишние поля запрещены)</font>>];
+l3 [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>3. Аутентификация</b><br/><font point-size="9" color="#555555">[сессии]</font><br/><font point-size="9.5">серверная сессия, в БД только SHA-256 токена,<br/>30 мин простоя / 12 ч максимум, мгновенный отзыв</font>>];
+l4 [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>4. Авторизация</b><br/><font point-size="9" color="#555555">[роли]</font><br/><font point-size="9.5">политика Admin на группе /api/admin<br/>и повторная проверка роли в каждом сервисе</font>>];
+l5 [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>5. Бизнес-правила</b><br/><font point-size="9" color="#555555">[домен]</font><br/><font point-size="9.5">инварианты агрегатов, оптимистичная блокировка,<br/>проверка реалистичности пути</font>>];
+l6 [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>6. Сеть до БД</b><br/><font point-size="9" color="#555555">[WireGuard]</font><br/><font point-size="9.5">порта БД на хосте нет; PostgreSQL слушает 10.8.0.1,<br/>pg_hba пускает только 10.8.0.2 по SCRAM</font>>];
+l7 [shape=box, fillcolor="#e6f2ea", color="#2f855a", label=<<b>7. СУБД</b><br/><font point-size="9" color="#555555">[PostgreSQL]</font><br/><font point-size="9.5">роль приложения без прав на схему, 19 CHECK,<br/>FK, частичные UNIQUE, statement_timeout 15 с</font>>];
+b -> l1 -> l2 -> l3 -> l4 -> l5 -> l6 -> l7;
+}

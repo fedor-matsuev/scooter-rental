@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Доменный слой: чистый C#, никаких зависимостей от фреймворков и базы данных -->
+  <PropertyGroup>
+    <RootNamespace>ScooterRental.Domain</RootNamespace>
+  </PropertyGroup>
+
+</Project>

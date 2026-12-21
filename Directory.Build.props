@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <!-- .NET 10 LTS: поддержка Microsoft до ноября 2028 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- предупреждение компилятора = ошибка сборки: «тихих» дефектов в коде не остаётся -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+  </PropertyGroup>
+</Project>

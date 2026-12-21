@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+node_modules/
+ui/dist/
+src/ScooterRental.Api/wwwroot/
+infra/secrets/*
+!infra/secrets/.gitkeep
+*.conf.local
+peer_*.conf
+scooter-dev.conf
+tests/e2e/out/

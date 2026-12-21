@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "ScooterRental.Api": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "ScooterRental.Api (без базы, в памяти)": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Storage__Provider": "InMemory"
+      }
+    }
+  }
+}

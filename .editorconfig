@@ -1,0 +1,29 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,ts,vue,js,css,html}]
+indent_size = 2
+
+[*.ps1]
+end_of_line = crlf
+
+[*.cs]
+dotnet_sort_system_directives_first = true
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_style_var_for_built_in_types = true:suggestion
+dotnet_style_qualification_for_field = false:suggestion
+
+# Анализаторы .NET: включены в режиме latest-recommended, предупреждения = ошибки.
+# Осознанно отключены только спорные правила именования:
+dotnet_diagnostic.CA1711.severity = none   # суффикс EventHandler — общепринятое имя обработчика доменных событий (DDD)
+dotnet_diagnostic.CA1822.severity = suggestion  # сервисы внедряются через DI и остаются экземплярными
+dotnet_diagnostic.CA1707.severity = none   # подчёркивания в именах тестов (Given_When_Then) — стандарт xUnit
+dotnet_diagnostic.CA1515.severity = none   # публичные типы в приложении нужны тестам и DI
+dotnet_diagnostic.CA1848.severity = suggestion  # LoggerMessage — оптимизация, не дефект

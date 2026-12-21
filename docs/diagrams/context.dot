@@ -1,0 +1,15 @@
+digraph G { rankdir=TB;
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.9, splines=spline];
+node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#2f5f8f", fillcolor="#e8f0f8", penwidth=1.3, margin="0.18,0.1"];
+edge [fontname="DejaVu Sans", fontsize=9.5, color="#5b6b7a", fontcolor="#33414e", penwidth=1.1];
+guest [shape=box, style="rounded,filled", fillcolor="#2f5f8f", fontcolor="white", color="#2f5f8f", label=<<b>Гость</b><br/><font point-size="9">[Пользователь]</font><br/><font point-size="9.5">регистрация, вход,<br/>восстановление доступа</font>>];
+client [shape=box, style="rounded,filled", fillcolor="#2f5f8f", fontcolor="white", color="#2f5f8f", label=<<b>Клиент</b><br/><font point-size="9">[Пользователь]</font><br/><font point-size="9.5">аренда, баланс,<br/>история, профиль</font>>];
+admin [shape=box, style="rounded,filled", fillcolor="#2f5f8f", fontcolor="white", color="#2f5f8f", label=<<b>Администратор</b><br/><font point-size="9">[Пользователь]</font><br/><font point-size="9.5">парк, станции, пользователи,<br/>выручка, журнал</font>>];
+sys [shape=box, fillcolor="#d4e4f3", color="#2f5f8f", label=<<b>Система управления сервисом аренды</b><br/><font point-size="9" color="#555555">[ASP.NET Core 10 + Vue 3 + PostgreSQL 17]</font><br/><font point-size="9.5">учёт станций и транспорта, аренда по тарифам,<br/>учётные записи с SMS-подтверждением и капчей</font>>];
+sms [shape=box, fillcolor="#eeeeee", color="#888888", label=<<b>SMS-шлюз</b><br/><font point-size="9" color="#555555">[Внешняя система]</font><br/><font point-size="9.5">коды подтверждения и уведомления<br/>(в проекте — вывод в консоль)</font>>];
+pay [shape=box, fillcolor="#eeeeee", color="#888888", label=<<b>Платёжный шлюз</b><br/><font point-size="9" color="#555555">[Внешняя система]</font><br/><font point-size="9.5">пополнение баланса<br/>(в проекте — демо-режим)</font>>];
+guest -> sys [label="HTTPS, браузер"]; client -> sys [label="HTTPS, браузер"]; admin -> sys [label="HTTPS, браузер"];
+sys -> sms [label="отправка SMS"]; sys -> pay [label="списание (заглушка)", style=dashed];
+{rank=same; guest; client; admin}
+{rank=same; sms; pay}
+}

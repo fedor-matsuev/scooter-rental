@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ScooterRental.Domain", "src\ScooterRental.Domain\ScooterRental.Domain.csproj", "{757E180D-0B67-5AB1-97A0-D76CA65F0208}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ScooterRental.Application", "src\ScooterRental.Application\ScooterRental.Application.csproj", "{F5428349-DA97-5F20-B118-43907BBAA3C4}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ScooterRental.Infrastructure", "src\ScooterRental.Infrastructure\ScooterRental.Infrastructure.csproj", "{BAF71CD2-6E9E-54C9-8DED-57F92F5AE3A0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ScooterRental.Api", "src\ScooterRental.Api\ScooterRental.Api.csproj", "{6B798614-A1A5-5575-A3EF-5AFFEDE4A664}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ScooterRental.Tests", "tests\ScooterRental.Tests\ScooterRental.Tests.csproj", "{887E8B03-924A-5CAA-AEB1-C9A9E050724E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{757E180D-0B67-5AB1-97A0-D76CA65F0208}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{757E180D-0B67-5AB1-97A0-D76CA65F0208}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{757E180D-0B67-5AB1-97A0-D76CA65F0208}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{757E180D-0B67-5AB1-97A0-D76CA65F0208}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5428349-DA97-5F20-B118-43907BBAA3C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5428349-DA97-5F20-B118-43907BBAA3C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5428349-DA97-5F20-B118-43907BBAA3C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5428349-DA97-5F20-B118-43907BBAA3C4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BAF71CD2-6E9E-54C9-8DED-57F92F5AE3A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAF71CD2-6E9E-54C9-8DED-57F92F5AE3A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAF71CD2-6E9E-54C9-8DED-57F92F5AE3A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAF71CD2-6E9E-54C9-8DED-57F92F5AE3A0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B798614-A1A5-5575-A3EF-5AFFEDE4A664}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B798614-A1A5-5575-A3EF-5AFFEDE4A664}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B798614-A1A5-5575-A3EF-5AFFEDE4A664}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B798614-A1A5-5575-A3EF-5AFFEDE4A664}.Release|Any CPU.Build.0 = Release|Any CPU
+		{887E8B03-924A-5CAA-AEB1-C9A9E050724E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{887E8B03-924A-5CAA-AEB1-C9A9E050724E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{887E8B03-924A-5CAA-AEB1-C9A9E050724E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{887E8B03-924A-5CAA-AEB1-C9A9E050724E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,29 @@
+digraph G { rankdir=LR;
+graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.9, splines=spline];
+node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", color="#2f5f8f", fillcolor="#e8f0f8", penwidth=1.3, margin="0.18,0.1"];
+edge [fontname="DejaVu Sans", fontsize=9.5, color="#5b6b7a", fontcolor="#33414e", penwidth=1.1];
+node [fontsize=10]; newrank=true;
+subgraph cluster_api { label=<<b>ScooterRental.Api</b> — веб-слой>; style="rounded"; color="#2f5f8f";
+mw [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>Конвейер защиты</b><br/><font point-size="9" color="#555555">[middleware]</font><br/><font point-size="9.5">заголовки (CSP, HSTS), лимиты запросов,<br/>проверка CSRF, обработчик ошибок</font>>];
+auth [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>SessionAuthHandler</b><br/><font point-size="9" color="#555555">[аутентификация]</font><br/><font point-size="9.5">cookie __Host-sid → проверка<br/>сессии в БД на каждом запросе</font>>];
+ep [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>Конечные точки</b><br/><font point-size="9" color="#555555">[Minimal API]</font><br/><font point-size="9.5">Auth, Me, Rentals, Wallet, Admin<br/>(группы с политиками доступа)</font>>];
+}
+subgraph cluster_app { label=<<b>ScooterRental.Application</b> — сценарии>; style="rounded"; color="#2f5f8f";
+acc [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>AccountService</b><br/><font point-size="9" color="#555555">[сервис]</font><br/><font point-size="9.5">регистрация, вход, 2FA,<br/>сброс пароля, смена логина</font>>];
+sec [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>Механизмы защиты</b><br/><font point-size="9" color="#555555">[сервисы]</font><br/><font point-size="9.5">OtpService, LoginThrottle,<br/>ResetTokenStore, PasswordPolicy</font>>];
+ses [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>SessionService</b><br/><font point-size="9" color="#555555">[сервис]</font><br/><font point-size="9.5">создание, проверка,<br/>продление и отзыв сессий</font>>];
+ren [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>RentalService / WalletService</b><br/><font point-size="9" color="#555555">[сервисы]</font><br/><font point-size="9.5">аренда, расчёт, кошелёк</font>>];
+adm [shape=box, fillcolor="#e8f0f8", color="#2f5f8f", label=<<b>AdminService / AuditService</b><br/><font point-size="9" color="#555555">[сервисы]</font><br/><font point-size="9.5">парк, пользователи,<br/>выручка, журнал</font>>];
+ports [shape=box, fillcolor="#fff8e6", color="#b7791f", label=<<b>Порты (интерфейсы)</b><br/><font point-size="9" color="#555555">[абстракции]</font><br/><font point-size="9.5">IRepository, IUnitOfWork, IPasswordHasher,<br/>ISmsSender, ICaptchaService, IRateLimiter</font>>];
+}
+subgraph cluster_dom { label=<<b>ScooterRental.Domain</b> — модель>; style="rounded"; color="#2f855a";
+dom [shape=box, fillcolor="#e6f2ea", color="#2f855a", label=<<b>Агрегаты и объекты-значения</b><br/><font point-size="9" color="#555555">[чистый C#]</font><br/><font point-size="9.5">Station, Vehicle (Bicycle, ElectricScooter),<br/>Customer, Rental, UserAccount; Money, Distance; ITariff</font>>];
+}
+subgraph cluster_inf { label=<<b>ScooterRental.Infrastructure</b> — адаптеры>; style="rounded"; color="#888888";
+ef [shape=box, fillcolor="#f3f3f3", color="#888888", label=<<b>EfRepository / AppDbContext</b><br/><font point-size="9" color="#555555">[EF Core 10 + Npgsql]</font><br/><font point-size="9.5">отображение на PostgreSQL,<br/>CHECK, частичные индексы, миграции</font>>];
+crypto [shape=box, fillcolor="#f3f3f3", color="#888888", label=<<b>Криптография и защита</b><br/><font point-size="9" color="#555555">[адаптеры]</font><br/><font point-size="9.5">Pbkdf2PasswordHasher, SvgCaptchaService,<br/>SlidingWindowRateLimiter, ConsoleSmsSender</font>>];
+}
+mw -> auth -> ep; {rank=same; mw; auth} ep -> acc; ep -> ren; ep -> adm; acc -> sec; acc -> ses; auth -> ses [style=dashed];
+acc -> dom; ren -> dom; adm -> dom; acc -> ports; ren -> ports; adm -> ports; ses -> ports;
+ef -> ports [label="реализует", style=dashed, arrowhead=empty]; crypto -> ports [label="реализует", style=dashed, arrowhead=empty];
+}

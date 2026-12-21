@@ -1,0 +1,89 @@
+# Весь стек поднимается на одном компьютере:
+#   vpn — WireGuard-сервер; единственная «дверь» к базе данных
+#   db  — PostgreSQL, который живёт ВНУТРИ сетевого пространства vpn (network_mode: service:vpn)
+#
+# Порта базы данных на хосте НЕТ вообще. Подключиться можно только по IP внутри VPN (10.8.0.0/24),
+# причём pg_hba.conf пускает только адрес выданного клиенту VPN (10.8.0.2).
+name: scooter
+
+services:
+  vpn:
+    image: lscr.io/linuxserver/wireguard:latest
+    container_name: scooter-vpn
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Europe/Moscow
+      SERVERURL: 127.0.0.1          # адрес, который попадёт в Endpoint клиентского конфига
+      SERVERPORT: "51820"
+      PEERS: dev                    # один клиент «dev» (получит 10.8.0.2)
+      INTERNAL_SUBNET: 10.8.0.0     # сервер = 10.8.0.1
+      ALLOWEDIPS: 10.8.0.0/24       # «раздельный туннель»: через VPN идёт только трафик к базе
+      LOG_CONFS: "false"            # не печатать QR-коды с приватными ключами в логи контейнера
+    volumes:
+      - vpn_config:/config
+    ports:
+      - "127.0.0.1:51820:51820/udp" # UDP VPN доступен только с этого же компьютера
+    healthcheck:
+      test: ["CMD-SHELL", "ip -4 addr show wg0 | grep -q 'inet 10.8.0.1'"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    container_name: scooter-db
+    network_mode: "service:vpn"     # общий сетевой стек с VPN: Postgres видит настоящие IP клиентов VPN
+    depends_on:
+      vpn:
+        condition: service_healthy  # интерфейс wg0 должен существовать до запуска Postgres
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: scooter
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_superuser     # пароли — из файлов-секретов, не из переменных окружения
+    secrets:
+      - pg_superuser
+      - pg_app
+      - pg_migrator
+    command:
+      - postgres
+      - -c
+      - listen_addresses=10.8.0.1               # слушаем только адрес внутри VPN
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf    # собственные правила доступа
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - log_connections=on
+      - -c
+      - log_disconnections=on
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 10.8.0.1 -p 5432 -U postgres -d scooter"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+secrets:
+  pg_superuser:
+    file: ./secrets/pg_superuser.txt
+  pg_app:
+    file: ./secrets/pg_app.txt
+  pg_migrator:
+    file: ./secrets/pg_migrator.txt
+
+volumes:
+  vpn_config:
+  pgdata:
