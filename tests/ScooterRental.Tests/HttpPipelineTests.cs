@@ -67,7 +67,7 @@ public class HttpPipelineTests : IDisposable
     }
 
     private static async Task<JsonElement> JsonAsync(HttpResponseMessage r)
-        => JsonDocument.Parse(await r.Content.ReadAsStringAsync()).RootElement;
+        => JsonElement.Parse(await r.Content.ReadAsStringAsync());
 
     private async Task SignUpAndInAsync()
     {
